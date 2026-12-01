@@ -10,7 +10,7 @@ const expectedScripts = {
 	"fuck-you-reddit": "0.1.0",
 	"itch-jam-gallery": "0.1.1",
 	roguelike_tag: "0.5.1",
-	"youtube-timeline-marker": "0.1.0",
+	"youtube-timeline-marker": "0.2.0",
 	"youtube-si-subtitles": "0.2.1",
 }
 
