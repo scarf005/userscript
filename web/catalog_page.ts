@@ -193,15 +193,15 @@ export const renderCatalogPage = (
 			--line: #111111;
 			--accent: #0d6e4f;
 			--accent-ink: #ffffff;
-			--pagefind-ui-border-radius: 0;
-			--pagefind-ui-image-border-radius: 0;
-			--pagefind-ui-font: "Fira Code", "Noto Sans KR", "JetBrains Mono", monospace;
-			--pagefind-ui-primary: #111111;
-			--pagefind-ui-text: #111111;
-			--pagefind-ui-background: #ffffff;
-			--pagefind-ui-border: #111111;
-			--pagefind-ui-tag: #efefef;
-			--pagefind-ui-border-width: 1px;
+			--pf-border-radius: 0;
+			--pf-font: "Fira Code", "Noto Sans KR", "JetBrains Mono", monospace;
+			--pf-text: #111111;
+			--pf-background: #ffffff;
+			--pf-border: #111111;
+		}
+
+		.pf-result-excerpt {
+			white-space: normal !important;
 		}
 
 		* {
@@ -476,7 +476,7 @@ export const renderCatalogPage = (
 				<div>
 					<h2>${copy.searchTitle}</h2>
 					<p class="search-hint">${copy.searchHint}</p>
-					<pagefind-config bundle-path="${locale === "ko" ? "../pagefind/" : "./pagefind/"}" show-images="false" excerpt-length="0" hide-sub-results></pagefind-config>
+					<pagefind-config bundle-path="${locale === "ko" ? "../pagefind/" : "./pagefind/"}" show-images="false" hide-sub-results></pagefind-config>
 					<pagefind-input></pagefind-input>
 					<pagefind-summary></pagefind-summary>
 					<pagefind-results></pagefind-results>
