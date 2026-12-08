@@ -1,8 +1,8 @@
-import lume from "lume/mod.ts"
-import basePath from "lume/plugins/base_path.ts"
-import multilanguage from "lume/plugins/multilanguage.ts"
-import pagefind from "lume/plugins/pagefind.ts"
-import relativeUrls from "lume/plugins/relative_urls.ts"
+import lume from "@lumeland/lume"
+import basePath from "@lumeland/plugin-base-path"
+import multilanguage from "@lumeland/plugin-multilanguage"
+import pagefind from "@lumeland/plugin-pagefind"
+import relativeUrls from "@lumeland/plugin-relative-urls"
 import { buildUserscripts } from "./packages/build.ts"
 
 const site = lume({
@@ -23,14 +23,7 @@ site.use(multilanguage({
 }))
 
 site.use(pagefind({
-	ui: {
-		containerId: "pagefind-search",
-		showImages: false,
-		excerptLength: 0,
-		showEmptyFilters: true,
-		showSubResults: false,
-		resetStyles: true,
-	},
+	componentUI: { cssFile: "/pagefind-ui.css", jsFile: "/pagefind-ui.js" },
 	indexing: {
 		rootSelector: "html",
 		verbose: false,

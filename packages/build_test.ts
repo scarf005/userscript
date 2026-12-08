@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import { test } from "node:test"
 import { buildUserscripts } from "./build.ts"
 import { userscriptPackages } from "./registry.ts"
 
@@ -14,11 +16,11 @@ const expectedScripts = {
 	"youtube-si-subtitles": "0.2.1",
 }
 
-Deno.test("builds every userscript for the Pages install URL", async () => {
+test("builds every userscript for the Pages install URL", async () => {
 	await buildUserscripts()
 
 	for (const userscriptPackage of userscriptPackages) {
-		const source = await Deno.readTextFile(userscriptPackage.output)
+		const source = await readFile(userscriptPackage.output, "utf8")
 		const expectedVersion = expectedScripts[userscriptPackage.id as keyof typeof expectedScripts]
 		const expectedDownloadUrl = `https://scarf005.github.io/userscript/dist/${
 			userscriptPackage.output.split("/").at(-1)

@@ -1,0 +1,34 @@
+{
+	"name": "userscript",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@10.33.0",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "node ./packages/build.ts",
+		"site:build": "lume build",
+		"serve": "lume build -s",
+		"test": "node --test",
+		"typecheck": "tsc",
+		"version-up": "node ./packages/version.ts"
+	},
+	"dependencies": {
+		"@lumeland/lume": "^4.0.3",
+		"@lumeland/plugin-base-path": "^1.0.0",
+		"@lumeland/plugin-multilanguage": "^1.0.0",
+		"@lumeland/plugin-pagefind": "^1.0.0",
+		"@lumeland/plugin-relative-urls": "^1.0.0",
+		"@std/collections": "jsr:^1.4.0",
+		"@std/semver": "jsr:^1.0.8"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.11",
+		"@violentmonkey/types": "^0.3.5",
+		"esbuild": "^0.28.2",
+		"playwright": "^1.65.2",
+		"typed-query-selector": "^2.12.4",
+		"typescript": "^7.0.2"
+	}
+}

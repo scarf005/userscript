@@ -1,4 +1,5 @@
-import { resolve } from "https://deno.land/std@0.220.1/path/resolve.ts"
+import { writeFile } from "node:fs/promises"
+import { resolve } from "node:path"
 
 import { bundleUserScript } from "../../build.ts"
 import { metadataBlock } from "../../userscript.ts"
@@ -25,11 +26,11 @@ const metadata = metadataBlock({
 	},
 })
 
-const output = resolve(import.meta.dirname!, "../../web/dist/itch-jam-gallery.user.js")
+const output = resolve(import.meta.dirname, "../../web/dist/itch-jam-gallery.user.js")
 
 const build = async () => {
 	const code = await bundleUserScript({ url: import.meta.resolve("./mod.ts"), metadata })
-	await Deno.writeTextFile(output, code)
+	await writeFile(output, code)
 	return code
 }
 

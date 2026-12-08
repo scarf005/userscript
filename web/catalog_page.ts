@@ -180,6 +180,8 @@ export const renderCatalogPage = (
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${copy.title}</title>
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="/pagefind-ui.css">
+	<script type="module" src="/pagefind-ui.js"></script>
 	<style>
 		@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap");
 
@@ -474,7 +476,10 @@ export const renderCatalogPage = (
 				<div>
 					<h2>${copy.searchTitle}</h2>
 					<p class="search-hint">${copy.searchHint}</p>
-					<div id="pagefind-search"></div>
+					<pagefind-config bundle-path="${locale === "ko" ? "../pagefind/" : "./pagefind/"}" show-images="false" excerpt-length="0" hide-sub-results></pagefind-config>
+					<pagefind-input></pagefind-input>
+					<pagefind-summary></pagefind-summary>
+					<pagefind-results></pagefind-results>
 				</div>
 			</section>
 

@@ -50,7 +50,6 @@ const hookXhr = () => {
 				store(String(args[1]), this.responseText)
 			}
 		})
-		// deno-lint-ignore no-explicit-any
 		return (open as any).apply(this, args)
 	} as typeof open
 }

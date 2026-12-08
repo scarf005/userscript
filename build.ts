@@ -1,18 +1,26 @@
-import { bundle } from "https://deno.land/x/emit@0.28.0/mod.ts"
+import { build } from "esbuild"
+import { fileURLToPath } from "node:url"
 
 type Option = {
 	metadata: string
 	url: URL | string
 }
 export const bundleUserScript = async ({ url, metadata }: Option) => {
-	const { code } = await bundle(url)
+	const { outputFiles: [{ text }] } = await build({
+		entryPoints: [fileURLToPath(url)],
+		bundle: true,
+		write: false,
+		format: "iife",
+		target: "esnext",
+		charset: "utf8",
+		legalComments: "none",
+	})
 
 	const output = `\
 ${metadata}
 {
 "use strict"
-${code}
-}`
+${text}}`
 
 	return output
 }

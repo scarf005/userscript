@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+
 import { userscriptPackages } from "../../packages/registry.ts"
 
 type UserScriptEntry = {
@@ -165,7 +167,7 @@ const normalizeEntry = (
 
 const loadUserscripts = async (): Promise<UserScriptEntry[]> => {
 	const entries = await Promise.all(userscriptPackages.map(async ({ id, output }) => {
-		const source = await Deno.readTextFile(output)
+		const source = await readFile(output, "utf8")
 		const metadata = parseMetadata(source)
 		if (!metadata) return null
 
