@@ -11,7 +11,9 @@ on:
       - "langauge.ts"
       - "packages/**"
       - "web/**"
-      - "deno.jsonc"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "tsconfig.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -31,14 +33,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          deno-version: v2.x
-          cache: true
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Build userscripts and website
-        run: deno task build && deno task site:build
+        run: pnpm build && pnpm site:build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
