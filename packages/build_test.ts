@@ -7,7 +7,7 @@ const expectedScripts = {
 	"esm.sh": "0.0.2",
 	"github-youtube-thumbnail": "0.1.1",
 	isomorph: "1.0.1",
-	"fuck-you-reddit": "0.1.0",
+	"fuck-you-reddit": "0.1.1",
 	"itch-jam-gallery": "0.1.1",
 	roguelike_tag: "0.5.1",
 	"youtube-timeline-marker": "0.2.0",

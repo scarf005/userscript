@@ -10,7 +10,7 @@ const metadata = metadataBlock({
 		namespace: "https://github.com/scarf005",
 		description: 'kill "View in Reddit App" prompts on mobile web reddit',
 		"description:ko": '모바일 웹 Reddit에서 "View in Reddit App" 팝업을 숨깁니다.',
-		version: "0.1.0",
+		version: "0.1.1",
 		icon: new URL("https://www.google.com/s2/favicons?sz=64&domain=reddit.com"),
 		homepageURL: new URL("https://github.com/scarf005/userscript"),
 		supportURL: new URL(
